@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Общага.Старт — Интерактивный гид первокурсника</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Навигация */
+        header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1000px; margin: 0 auto; padding: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); cursor: pointer; }
+        .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .nav-btn { background: none; border: none; padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); transition: 0.2s; }
+        .nav-btn:hover { background: #eff6ff; color: var(--primary); }
+        .nav-btn.active { background: var(--primary); color: white; }
+
+        /* Контейнер и секции */
+        main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; min-height: 70vh; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Главный экран */
+        .hero { background: linear-gradient(135deg, #2563eb, #1e40af); color: white; padding: 3rem 2rem; border-radius: 16px; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 1rem; line-height: 1.2; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 650px; margin-bottom: 1.5rem; }
+        .btn-cta { background: white; color: var(--primary); border: none; padding: 0.8rem 1.5rem; font-size: 1rem; font-weight: 700; border-radius: 8px; cursor: pointer; }
+        .btn-cta:hover { background: #f1f5f9; }
+
+        /* Карточки и сетки */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+        .card { background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .card h3 { margin-bottom: 0.5rem; color: var(--primary-dark); }
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.8rem; background: #dbeafe; color: var(--primary-dark); }
+        .badge.warn { background: #fef3c7; color: #b45309; }
+        .section-goal { background: #eff6ff; border-left: 4px solid var(--primary); padding: 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1.5rem; }
+
+        /* Интерактивный калькулятор */
+        .calc-box { background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); }
+        .check-item { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border-bottom: 1px solid var(--border); }
+        .check-item:last-child { border-bottom: none; }
+        .check-item label { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; font-weight: 500; }
+        .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+        .price-tag { font-weight: 700; color: var(--muted); }
+        .summary-panel { background: #0f172a; color: white; padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        .stat-num { font-size: 1.8rem; font-weight: 800; color: #38bdf8; }
+
+        /* Таблица источников */
+        table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-top: 1rem; }
+        th, td { padding: 0.9rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+        th { background: #f1f5f9; font-weight: 700; }
+        .status-ok { color: var(--success); font-weight: 700; }
+
+        footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo" onclick="showTab('home')">🎓 Общага.Старт</div>
+        <nav class="nav-links">
+            <button class="nav-btn active" data-tab="home" onclick="showTab('home')">Главная</button>
+            <button class="nav-btn" data-tab="docs" onclick="showTab('docs')">1. Документы</button>
+            <button class="nav-btn" data-tab="items" onclick="showTab('items')">2. Вещи и аптечка</button>
+            <button class="nav-btn" data-tab="budget" onclick="showTab('budget')">3. Бюджет и быт</button>
+            <button class="nav-btn" data-tab="interactive" onclick="showTab('interactive')">⚡ Калькулятор сборов</button>
+            <button class="nav-btn" data-tab="sources" onclick="showTab('sources')">Источники</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>Переезд в общежитие без паники и лишних трат</h1>
+            <p>Интерактивный гид для иногородних первокурсников: проверенный список документов, базовый набор вещей и расчёт бюджета на первый месяц жизни в новом городе.</p>
+            <button class="btn-cta" onclick="showTab('interactive')">Собрать свой чек-лист →</button>
+        </div>
+
+        <h2>Что внутри гида?</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">Раздел 1</span>
+                <h3>Документы без очередей</h3>
+                <p>Какие справки имеют срок годности 3 дня, зачем делать фото комнаты при заезде и как оформить регистрацию.</p>
+                <br><button class="nav-btn" style="background:#eff6ff; color:var(--primary)" onclick="showTab('docs')">Открыть раздел →</button>
+            </div>
+            <div class="card">
+                <span class="badge">Раздел 2</span>
+                <h3>Вещи и аптечка</h3>
+                <p>Что везти из дома, а что дешевле купить на месте. Мини-аптечка, которая спасёт во время сессии и простуд.</p>
+                <br><button class="nav-btn" style="background:#eff6ff; color:var(--primary)" onclick="showTab('items')">Открыть раздел →</button>
+            </div>
+            <div class="card">
+                <span class="badge">Раздел 3</span>
+                <h3>Бюджет и правила</h3>
+                <p>Сколько денег отложить на первый месяц, запрещённая техника и как договориться с соседями в первый день.</p>
+                <br><button class="nav-btn" style="background:#eff6ff; color:var(--primary)" onclick="showTab('budget')">Открыть раздел →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 1: ДОКУМЕНТЫ -->
+    <section id="docs" class="section">
+        <h2>1. Документы и алгоритм заселения</h2>
+        <div class="section-goal"><strong>Цель раздела:</strong> помочь первокурснику собрать полный пакет бумаг к дате заезда и не получить отказ у коменданта.</div>
+        
+        <div class="grid">
+            <div class="card">
+                <span class="badge">За 2 недели до выезда</span>
+                <h3>Базовый пакет</h3>
+                <ul style="padding-left: 1.2rem;">
+                    <li>Паспорт РФ + 3 ксерокопии (разворот и прописка).</li>
+                    <li>Справка формы <strong>086/у</strong> + сертификат о прививках.</li>
+                    <li>Результат флюорографии (срок действия — 1 год).</li>
+                    <li>Фото 3×4 (матовые, 4–6 штук для пропуска и карт).</li>
+                    <li>Если нет 18 лет — нотариальное согласие родителей.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <span class="badge warn">За 3 дня до выезда!</span>
+                <h3>Справка об эпидокружении</h3>
+                <p>Берётся в поликлинике по месту жительства. Подтверждает отсутствие контактов с инфекционными больными.</p>
+                <p style="margin-top:0.5rem;"><strong>Важно:</strong> действует ровно 3 календарных дня. Не берите её слишком заранее!</p>
+            </div>
+            <div class="card">
+                <span class="badge">В день заселения</span>
+                <h3>Акт приёма-передачи</h3>
+                <p>Перед подписанием акта осмотрите комнату. Сфотографируйте трещины, сломанные розетки или пятна на матрасе и впишите их в акт — иначе при выезде ремонт оплатите вы.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: ВЕЩИ И АПТЕЧКА -->
+    <section id="items" class="section">
+        <h2>2. Что везти, а что купить на месте</h2>
+        <div class="section-goal"><strong>Цель раздела:</strong> избавить от переплаты за багаж и собрать безопасную аптечку первой помощи.</div>
+
+        <div class="grid">
+            <div class="card">
+                <span class="badge">Взять из дома</span>
+                <h3>Лёгкое и личное</h3>
+                <ul style="padding-left: 1.2rem;">
+                    <li><strong>Сетевой фильтр (от 3 метров)</strong> с кнопкой — розеток в комнате всегда мало.</li>
+                    <li>Постельное бельё (1 комплект на смену выданному).</li>
+                    <li>Тапочки для душа (резиновые) и комнаты.</li>
