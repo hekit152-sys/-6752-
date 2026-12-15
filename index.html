@@ -160,3 +160,117 @@
                     <li><strong>Сетевой фильтр (от 3 метров)</strong> с кнопкой — розеток в комнате всегда мало.</li>
                     <li>Постельное бельё (1 комплект на смену выданному).</li>
                     <li>Тапочки для душа (резиновые) и комнаты.</li>
+            <li>Полотенца (банное и для лица) и средства личной гигиены.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge">Мини-аптечка</span>
+          <h3>Базовый набор лекарств</h3>
+          <ul style="padding-left: 1.2rem;">
+            <li>Обезболивающее и жаропонижающее (парацетамол, ибупрофен).</li>
+            <li>Средства от простуды, боли в горле и насморка.</li>
+            <li>Пластыри, антисептик (хлоргексидин), бинт и сорбент.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: БЮДЖЕТ И БЫТ -->
+    <section id="budget" class="section">
+      <h2>3. Бюджет, правила и быт</h2>
+      <div class="section-goal"><strong>Цель раздела:</strong> Рассчитать расходы на первый месяц, не нарушить правила общежития и наладить быт с соседями.</div>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Финансы</span>
+          <h3>Расходы на первый месяц</h3>
+          <ul style="padding-left: 1.2rem;">
+            <li>Оплата общежития — от 1 000 до 3 500 ₽/мес (зависит от вуза).</li>
+            <li>Продукты и бытовая химия — около 10 000–15 000 ₽.</li>
+            <li>Покупка недостающей посуды и мелочей на месте — 3 000–5 000 ₽.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge warning">Запрещено</span>
+          <h3>Что нельзя привозить</h3>
+          <ul style="padding-left: 1.2rem;">
+            <li>Обогреватели, кипятильники и старые тройники без предохранителя.</li>
+            <li>Кальяны, электронные сигареты и алкоголь.</li>
+            <li>Домашних животных (даже мелких грызунов).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge">Первый день</span>
+          <h3>Правила с соседями</h3>
+          <ul style="padding-left: 1.2rem;">
+            <li>Сразу обсудите режим сна, приём гостей и график уборки.</li>
+            <li>Договоритесь, какие продукты и бытовую химию покупаете вскладчину.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: КАЛЬКУЛЯТОР СБОРОВ -->
+    <section id="calc" class="section">
+      <h2>Интерактивный калькулятор сборов</h2>
+      <div class="section-goal"><strong>Цель раздела:</strong> Отметьте пункты, которые нужно докупить перед переездом, чтобы оценить стартовый бюджет.</div>
+      <div class="card" style="max-width: 600px;">
+        <div style="display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem;">
+          <label style="cursor: pointer;"><input type="checkbox" class="calc-item" value="1500" onchange="updateCalc()"> Постельное бельё и подушка (~1 500 ₽)</label>
+          <label style="cursor: pointer;"><input type="checkbox" class="calc-item" value="2500" onchange="updateCalc()"> Базовая посуда: кастрюля, сковорода, кружка (~2 500 ₽)</label>
+          <label style="cursor: pointer;"><input type="checkbox" class="calc-item" value="1200" onchange="updateCalc()"> Мини-аптечка (~1 200 ₽)</label>
+          <label style="cursor: pointer;"><input type="checkbox" class="calc-item" value="800" onchange="updateCalc()"> Сетевой фильтр 3 метра (~800 ₽)</label>
+          <label style="cursor: pointer;"><input type="checkbox" class="calc-item" value="2000" onchange="updateCalc()"> Бытовая химия и средства гигиены (~2 000 ₽)</label>
+          <label style="cursor: pointer;"><input type="checkbox" class="calc-item" value="2500" onchange="updateCalc()"> Оплата общежития за первый месяц (~2 500 ₽)</label>
+        </div>
+        <div style="padding: 1rem; background: #eff6ff; border-radius: 8px; font-size: 1.2rem; font-weight: 700; color: var(--primary-dark);">
+          Итого к подготовке: <span id="calc-total">0</span> ₽
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: ИСТОЧНИКИ -->
+    <section id="sources" class="section">
+      <h2>Полезные источники и памятки</h2>
+      <div class="section-goal"><strong>Цель раздела:</strong> Проверенные ресурсы для проверки правил заселения и льгот.</div>
+      <div class="card">
+        <ul style="padding-left: 1.2rem; line-height: 2;">
+          <li>Официальный сайт вашего университета (раздел «Студенческий городок» или «Общежития»).</li>
+          <li>Приказ Минобрнауки РФ о порядке предоставления жилых помещений в общежитиях.</li>
+          <li>Профком студентов вашего вуза — помощь с оформлением материальной поддержки.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      const targetSection = document.getElementById(tabId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+        const onClickAttr = btn.getAttribute('onclick');
+        if (onClickAttr && onClickAttr.includes("'" + tabId + "'")) {
+          btn.classList.add('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCalc() {
+      let total = 0;
+      document.querySelectorAll('.calc-item:checked').forEach(item => {
+        total += Number(item.value);
+      });
+      document.getElementById('calc-total').textContent = total.toLocaleString('ru-RU');
+    }
+  </script>
+</body>
+</html>
